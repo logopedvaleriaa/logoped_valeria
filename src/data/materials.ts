@@ -263,7 +263,7 @@ export const materials: Material[] = [
   instructions: 'Нажмите «Играть», чтобы открыть бесплатную игру в браузере. На компьютере перемещайтесь клавишами WASD или стрелками, нажимайте E для взаимодействия с предметами. Чтобы повернуть камеру, удерживайте левую кнопку мыши и ведите её по экрану. На телефоне и планшете используйте экранный джойстик и кнопки.',
   sound: 'Р', format: '3D', age: null, price: 0, isFree: true, isDemo: false,
   cover: 'screenshots/archi-skazochniy-zamok/cover.jpg', imageFit: 'contain',
-  screenshots: ['screenshots/archi-skazochniy-zamok/castle.jpg', 'screenshots/archi-skazochniy-zamok/library.jpg', 'screenshots/archi-skazochniy-zamok/word.jpg', 'screenshots/archi-skazochniy-zamok/puzzle.jpg'],
+  screenshots: ['screenshots/archi-skazochniy-zamok/castle-approach.jpg', 'screenshots/archi-skazochniy-zamok/library.jpg', 'screenshots/archi-skazochniy-zamok/word.jpg', 'screenshots/archi-skazochniy-zamok/puzzle.jpg'],
   playUrl: 'https://logopedvaleriaa.github.io/skazochniy_zamok/', downloadUrl: null, telegramOrderUrl: null,
  },
 ];
