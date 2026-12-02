@@ -10,11 +10,11 @@ test('combined filters and empty results',()=>{
  assert.equal(filter('sound=З&format=PDF&cost=free').length,0);
 });
 test('free, paid, reset and alphabetical order',()=>{
- assert.equal(filter('cost=free').length,14);
+ assert.equal(filter('cost=free').length,15);
  assert.equal(filter('cost=paid').length,9);
- assert.equal(filter('').length,23);
- assert.equal(filter('')[0].slug,'speech-games-r');
- assert.equal(filter('format=browser')[0].slug,'speech-games-r');
+ assert.equal(filter('').length,24);
+ assert.equal(filter('')[0].slug,'archi-skazochniy-zamok');
+ assert.equal(filter('format=browser')[0].slug,'archi-skazochniy-zamok');
  const titles=filter('sort=title').map(m=>m.title);
  assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'ru')));
 });
@@ -38,7 +38,12 @@ test('catalog contains only real materials with unique URLs and existing local a
 });
 
 test('published free game is playable and found by its filters',()=>{
- const real=filter('sound=Р&format=3D&cost=free');
+ const results=filter('sound=Р&format=3D&cost=free');
+ assert.equal(results.length,2);
+ assert.equal(results[0].slug,'archi-skazochniy-zamok');
+ assert.equal(results[0].playUrl,'https://logopedvaleriaa.github.io/skazochniy_zamok/');
+ assert.ok(results[0].description.includes('марафона «Замок, полный игр»'));
+ const real=results.filter(item=>item.slug==='derevnya-r');
  assert.equal(real.length,1);
  assert.equal(real[0].slug,'derevnya-r');
  assert.equal(real[0].title,'Деревня');
@@ -73,9 +78,9 @@ test('browser section combines 3D and HTML while preserving card formats', async
  const {catalogSections,belongsToSection}=await import('../src/data/sections.ts');
  const section=catalogSections.find(s=>s.format==='browser');
  assert.ok(section);
- assert.deepEqual(new Set(filter('format=browser').map(m=>m.slug)),new Set(['derevnya-r','volshebnaya-strana','flashlight','connect-four','articulation-memory','speech-games-r']));
+ assert.deepEqual(new Set(filter('format=browser').map(m=>m.slug)),new Set(['derevnya-r','volshebnaya-strana','flashlight','connect-four','articulation-memory','speech-games-r','archi-skazochniy-zamok']));
  assert.deepEqual(filter('format=browser&cost=paid&sound=Л').map(m=>m.slug),['volshebnaya-strana','flashlight']);
- assert.equal(filter('format=browser&cost=free').length,2);
+ assert.equal(filter('format=browser&cost=free').length,3);
  assert.ok(filter('format=browser').every(m=>belongsToSection(m,section)));
  assert.equal(materials.find(m=>m.slug==='derevnya-r').format,'3D');
  const html={...materials[0],id:'test-html',slug:'test-html',format:'HTML'};
@@ -85,8 +90,8 @@ test('browser section combines 3D and HTML while preserving card formats', async
 });
 
 test('new releases show only marked real materials and respect other filters',()=>{
- assert.deepEqual(filter('new=1').map(m=>m.slug),['speech-games-r','articulation-memory','volshebnaya-strana']);
- assert.equal(filter('new=1&cost=free').length,0);
+ assert.deepEqual(filter('new=1').map(m=>m.slug),['archi-skazochniy-zamok','speech-games-r','articulation-memory','volshebnaya-strana']);
+ assert.equal(filter('new=1&cost=free').length,1);
  assert.equal(filter('new=1&format=browser&sound=Л').length,1);
  const demo={...materials[0],isDemo:true,isNew:true};
  assert.deepEqual(filterMaterials([demo],new URLSearchParams('new=1')),[]);

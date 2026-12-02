@@ -256,4 +256,14 @@ export const materials: Material[] = [
   screenshots: ['screenshots/speech-games-r/memory-round-2.jpg', 'screenshots/speech-games-r/tic-start.jpg', 'screenshots/speech-games-r/tic-playing.jpg', 'screenshots/speech-games-r/four-playing.jpg'],
   playUrl: null, downloadUrl: null, telegramOrderUrl: null,
  },
+ {
+  id: '30', isNew: true, slug: 'archi-skazochniy-zamok', title: 'Арчи и тайна сказочного замка',
+  subtitle: '3D-приключение на твёрдый звук Р',
+  description: 'Помогите коту Арчи вернуть волшебство сказочному замку. Исследуйте комнаты, находите подсказки, называйте слова с твёрдым Р, составляйте словосочетания и предложения. Собирайте пазлы, открывайте тайные проходы и восстанавливайте волшебный герб. Игра создана в рамках марафона «Замок, полный игр».',
+  instructions: 'Нажмите «Играть», чтобы открыть бесплатную игру в браузере. На компьютере перемещайтесь клавишами WASD или стрелками, нажимайте E для взаимодействия с предметами. Чтобы повернуть камеру, удерживайте левую кнопку мыши и ведите её по экрану. На телефоне и планшете используйте экранный джойстик и кнопки.',
+  sound: 'Р', format: '3D', age: null, price: 0, isFree: true, isDemo: false,
+  cover: 'screenshots/archi-skazochniy-zamok/cover.jpg', imageFit: 'contain',
+  screenshots: ['screenshots/archi-skazochniy-zamok/castle.jpg', 'screenshots/archi-skazochniy-zamok/library.jpg', 'screenshots/archi-skazochniy-zamok/word.jpg', 'screenshots/archi-skazochniy-zamok/puzzle.jpg'],
+  playUrl: 'https://logopedvaleriaa.github.io/skazochniy_zamok/', downloadUrl: null, telegramOrderUrl: null,
+ },
 ];
